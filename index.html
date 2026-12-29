@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,390 +8,576 @@
   <meta property="og:description" content="Sábado 23 de enero de 2027 • Cunduacán, Tabasco. ¡Acompáñanos a celebrar!" />
   <meta property="og:type" content="website" />
 
-  <!-- Tailwind CSS -->
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
-  <link href="[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap)" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            emeraldDeep: '#044a38',
-            emeraldMid: '#065f46',
-            goldChampagne: '#c9a24b',
-            goldSoft: '#e5cf8b',
-            ivory: '#fbf9f4'
-          },
-          fontFamily: {
-            script: ['"Great Vibes"', 'cursive'],
-            serif: ['"Cormorant Garamond"', 'serif'],
-            sans: ['"Montserrat"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    body {
-      background-color: #fbf9f4;
-      color: #1f2937;
-      font-family: 'Montserrat', sans-serif;
+    :root {
+      --emerald: #044a38;
+      --emerald-mid: #065f46;
+      --emerald-dark: #033528;
+      --gold: #c9a24b;
+      --gold-soft: #e9d28f;
+      --ivory: #fbf9f4;
+      --text: #1f2937;
+      --muted: #6b7280;
     }
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #c9a24b 0%, #f1dc9a 50%, #b88e36 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--text);
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .hero {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #086b51 0%, var(--emerald) 55%, var(--emerald-dark) 100%);
+      color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px;
+    }
+    .hero-card {
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid rgba(201,162,75,0.48);
+      border-radius: 26px;
+      padding: 36px 24px;
+      text-align: center;
+      background: rgba(3, 53, 40, 0.72);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .crown-svg {
+      width: 46px;
+      height: 46px;
+      color: var(--gold);
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.32em;
+      font-size: 11px;
+      color: var(--gold-soft);
+      margin: 0 0 6px;
+      font-weight: 600;
+    }
+    .script-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 64px;
+      line-height: 1.05;
+      color: var(--gold-soft);
+      margin: 0;
+    }
+    .lastname {
+      font-family: 'Cormorant Garamond', serif;
+      text-transform: uppercase;
+      letter-spacing: 0.26em;
+      font-size: 16px;
+      color: rgba(251,249,244,0.92);
+      margin: 2px 0 18px;
+    }
+    .divider {
+      width: 90px;
+      height: 1px;
+      background: rgba(201,162,75,0.55);
+      margin: 18px auto;
+    }
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.5;
+      color: rgba(251,249,244,0.94);
+      margin: 0 0 22px;
+    }
+    .date-box {
+      border-top: 1px solid rgba(201,162,75,0.45);
+      border-bottom: 1px solid rgba(201,162,75,0.45);
+      padding: 12px 0;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .date-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1;
+    }
+    .date-meta {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      line-height: 1.4;
     }
     .gold-btn {
-      background: linear-gradient(135deg, #c9a24b 0%, #e0c170 50%, #b88e36 100%);
-      color: #043226;
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #c9a24b 0%, #e5c97a 50%, #b38932 100%);
+      color: #032d22;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      cursor: pointer;
     }
-    .card-shadow {
-      box-shadow: 0 18px 40px -15px rgba(4, 74, 56, 0.14);
+    .hero-city {
+      margin: 18px 0 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: rgba(251,249,244,0.75);
     }
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 36px 16px 96px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid rgba(201,162,75,0.28);
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin-bottom: 24px;
+      text-align: center;
+      box-shadow: 0 16px 36px -18px rgba(4,74,56,0.18);
+    }
+    .card-emerald {
+      background: var(--emerald);
+      color: var(--ivory);
+      border-color: rgba(201,162,75,0.45);
+    }
+    .sec-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    .card-emerald .sec-kicker { color: var(--gold-soft); }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      color: var(--emerald);
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+    .card-emerald .sec-title { color: #fff; }
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .cd-cell {
+      background: var(--ivory);
+      border: 1px solid rgba(201,162,75,0.25);
+      border-radius: 16px;
+      padding: 12px 6px;
+    }
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .cd-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .names { font-family: 'Cormorant Garamond', serif; font-size: 21px; margin: 4px 0; color: #1f2937; }
+    .names-strong { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; color: var(--emerald); margin: 2px 0 12px; }
+    .role { font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); margin: 0; }
+    .place-title { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 700; color: var(--emerald); margin: 4px 0; }
+    .place-addr { font-size: 13px; color: #4b5563; margin: 0 0 12px; }
+    .time-pill {
+      display: inline-block;
+      background: rgba(4,74,56,0.1);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .btn-emerald {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--emerald);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+    }
+    .dress-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0 16px;
+    }
+    .dress-box {
+      background: var(--ivory);
+      border: 1px solid rgba(201,162,75,0.25);
+      border-radius: 16px;
+      padding: 14px 10px;
+      font-size: 13px;
+    }
+    .notice {
+      background: rgba(4,74,56,0.09);
+      border: 1px solid rgba(4,74,56,0.2);
+      color: var(--emerald);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .pass-card {
+      background: var(--ivory);
+      border: 1px solid rgba(201,162,75,0.45);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .pass-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--emerald);
+      margin: 2px 0;
+    }
+    .field { text-align: left; margin-bottom: 16px; }
+    .label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+    .input, .textarea {
+      width: 100%;
+      border: 1px solid rgba(201,162,75,0.45);
+      background: var(--ivory);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .radio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .radio-option { position: relative; cursor: pointer; }
+    .radio-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .radio-pill {
+      display: block;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(201,162,75,0.45);
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      background: #fff;
+      transition: 0.15s;
+    }
+    .radio-option input:checked + .radio-pill {
+      background: var(--emerald);
+      color: #fff;
+      border-color: var(--emerald);
+    }
+    .btn-wa {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 18px;
+      background: #25D366;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn-outline {
+      width: 100%;
+      border: 1px solid rgba(4,74,56,0.3);
+      background: transparent;
+      color: var(--emerald);
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .feedback { margin: 10px 0 0; font-size: 12px; color: var(--emerald); font-weight: 600; }
+    footer { text-align: center; padding-top: 10px; }
+    .footer-script { font-family: 'Great Vibes', cursive; font-size: 44px; color: var(--emerald); margin: 0; }
+    .link-btn {
+      background: none;
+      border: 0;
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px 20px;
+      border: 1px solid rgba(201,162,75,0.45);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-close { background: none; border: 0; font-size: 26px; line-height: 1; color: #6b7280; cursor: pointer; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .music-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: var(--emerald);
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.28);
+      cursor: pointer;
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="overflow-x-hidden selection:bg-emeraldDeep selection:text-ivory">
+<body>
 
   <!-- PORTADA -->
-  <header class="relative min-h-screen bg-gradient-to-b from-[#033a2c] via-emeraldDeep to-[#053f30] text-ivory flex items-center justify-center px-5 py-12 overflow-hidden">
-    <div class="absolute inset-0 opacity-10 pointer-events-none"
-         style="background-image: radial-gradient(#c9a24b 1px, transparent 1px); background-size: 28px 28px;"></div>
-
-    <div class="relative z-10 w-full max-w-md border border-goldChampagne/40 rounded-3xl p-8 sm:p-10 text-center bg-[#044a38]/55 backdrop-blur-sm shadow-2xl">
-      <!-- Corona decorativa -->
-      <div class="flex justify-center mb-4">
-        <svg class="w-12 h-12 text-goldChampagne" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
-          <path d="M8 46L4 20l14 10 14-18 14 18 14-10-4 26H8zm2 6h44v4H10v-4z"/>
-        </svg>
+  <header class="hero">
+    <div class="hero-card">
+      <svg class="crown-svg" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+        <path d="M8 46L4 20l14 10 14-18 14 18 14-10-4 26H8zm2 6h44v4H10v-4z"/>
+      </svg>
+      <p class="kicker">Mis XV Años</p>
+      <h1 class="script-name">Yamilet</h1>
+      <p class="lastname">de la Cruz Tique</p>
+      <div class="divider"></div>
+      <p class="quote">“Con la bendición de Dios y el amor de mi familia, te invito a celebrar una noche que guardaré por siempre en mi corazón.”</p>
+      <div class="date-box">
+        <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.18em;">Sábado</span>
+        <span class="date-num">23</span>
+        <div class="date-meta"><div>Enero</div><div>2027</div></div>
       </div>
-
-      <p class="uppercase tracking-[0.35em] text-xs text-goldSoft mb-2">Mis XV Años</p>
-      <h1 class="font-script text-6xl sm:text-7xl gold-gradient-text leading-tight mb-1">Yamilet</h1>
-      <p class="font-serif uppercase tracking-[0.28em] text-sm sm:text-base text-ivory/90 mb-5">de la Cruz Tique</p>
-
-      <div class="flex items-center justify-center gap-3 mb-6">
-        <span class="h-px w-12 bg-goldChampagne/50"></span>
-        <span class="w-2 h-2 rotate-45 bg-goldChampagne"></span>
-        <span class="h-px w-12 bg-goldChampagne/50"></span>
-      </div>
-
-      <p class="font-serif italic text-lg sm:text-xl text-ivory/90 leading-relaxed mb-8">
-        “Con la bendición de Dios y el amor de mi familia, te invito a celebrar una noche que guardaré por siempre en mi corazón.”
-      </p>
-
-      <div class="border-y border-goldChampagne/40 py-4 mb-8 flex items-center justify-center gap-5">
-        <span class="uppercase tracking-widest text-xs text-ivory/85">Sábado</span>
-        <span class="font-serif text-5xl font-bold text-goldSoft leading-none">23</span>
-        <div class="text-left text-xs uppercase tracking-widest text-ivory/85">
-          <div>Enero</div>
-          <div>2027</div>
-        </div>
-      </div>
-
-      <button id="open-invitation-btn"
-              class="gold-btn w-full py-3.5 rounded-full font-semibold uppercase tracking-[0.2em] text-xs shadow-lg hover:brightness-105 active:scale-[0.98] transition">
-        Abrir invitación ↓
-      </button>
-
-      <p class="mt-5 uppercase tracking-[0.25em] text-[11px] text-ivory/75">Cunduacán, Tabasco</p>
+      <button id="open-invitation-btn" class="gold-btn" type="button">Abrir invitación ↓</button>
+      <p class="hero-city">Cunduacán, Tabasco</p>
     </div>
   </header>
 
-  <main id="contenido-invitacion" class="max-w-xl mx-auto px-5 py-12 space-y-12">
-
+  <main id="contenido-invitacion" class="container">
     <!-- CUENTA REGRESIVA -->
-    <section class="bg-white rounded-3xl p-7 text-center card-shadow border border-goldChampagne/25">
-      <p class="uppercase tracking-[0.28em] text-[11px] text-goldChampagne font-semibold mb-1">Falta muy poco</p>
-      <h2 class="font-serif text-3xl text-emeraldDeep mb-5">Cuenta Regresiva</h2>
-      <div class="grid grid-cols-4 gap-2.5">
-        <div class="bg-ivory rounded-2xl py-3 border border-goldChampagne/20">
-          <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">00</div>
-          <div class="text-[10px] uppercase tracking-wider text-gray-500">Días</div>
-        </div>
-        <div class="bg-ivory rounded-2xl py-3 border border-goldChampagne/20">
-          <div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">00</div>
-          <div class="text-[10px] uppercase tracking-wider text-gray-500">Horas</div>
-        </div>
-        <div class="bg-ivory rounded-2xl py-3 border border-goldChampagne/20">
-          <div id="cd-minutes" class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">00</div>
-          <div class="text-[10px] uppercase tracking-wider text-gray-500">Min</div>
-        </div>
-        <div class="bg-ivory rounded-2xl py-3 border border-goldChampagne/20">
-          <div id="cd-seconds" class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep">00</div>
-          <div class="text-[10px] uppercase tracking-wider text-gray-500">Seg</div>
-        </div>
+    <section class="card">
+      <p class="sec-kicker">Falta muy poco</p>
+      <h2 class="sec-title">Cuenta Regresiva</h2>
+      <div class="cd-grid">
+        <div class="cd-cell"><div id="cd-days" class="cd-num">00</div><div class="cd-lbl">Días</div></div>
+        <div class="cd-cell"><div id="cd-hours" class="cd-num">00</div><div class="cd-lbl">Horas</div></div>
+        <div class="cd-cell"><div id="cd-minutes" class="cd-num">00</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-cell"><div id="cd-seconds" class="cd-num">00</div><div class="cd-lbl">Seg</div></div>
       </div>
     </section>
 
     <!-- PADRES Y PADRINOS -->
-    <section class="bg-white rounded-3xl p-8 text-center card-shadow border border-goldChampagne/25 space-y-6">
-      <div>
-        <p class="uppercase tracking-[0.28em] text-[11px] text-goldChampagne font-semibold mb-1">Con la bendición de</p>
-        <h2 class="font-serif text-3xl text-emeraldDeep mb-3">Mis Padres</h2>
-        <p class="font-serif text-xl text-gray-800">Pedro de la Cruz Jiménez</p>
-        <p class="font-serif text-goldChampagne text-lg my-0.5">&amp;</p>
-        <p class="font-serif text-xl text-gray-800">Gabriela Tique García</p>
-      </div>
-
-      <div class="h-px w-24 bg-goldChampagne/40 mx-auto"></div>
-
-      <div class="space-y-4">
-        <p class="uppercase tracking-[0.28em] text-[11px] text-goldChampagne font-semibold">Mis Padrinos</p>
-        <div>
-          <p class="text-xs uppercase tracking-widest text-gray-500 mb-0.5">Padrino de Velación</p>
-          <p class="font-serif text-xl text-emeraldDeep font-semibold">Lic. Salvador de la Cruz Jiménez</p>
-        </div>
-        <div>
-          <p class="text-xs uppercase tracking-widest text-gray-500 mb-0.5">Padrino de Brindis</p>
-          <p class="font-serif text-xl text-emeraldDeep font-semibold">Ing. Guillermo Jiménez Arias</p>
-        </div>
-      </div>
+    <section class="card">
+      <p class="sec-kicker">Con la bendición de</p>
+      <h2 class="sec-title">Mis Padres</h2>
+      <p class="names">Pedro de la Cruz Jiménez</p>
+      <p style="color:var(--gold);margin:2px 0;">&amp;</p>
+      <p class="names" style="margin-bottom:18px;">Gabriela Tique García</p>
+      <div class="divider"></div>
+      <p class="sec-kicker">Mis Padrinos</p>
+      <p class="role">Padrino de Velación</p>
+      <p class="names-strong">Lic. Salvador de la Cruz Jiménez</p>
+      <p class="role">Padrino de Brindis</p>
+      <p class="names-strong" style="margin-bottom:0;">Ing. Guillermo Jiménez Arias</p>
     </section>
 
-    <!-- ITINERARIO Y UBICACIONES -->
-    <section class="space-y-6">
-      <div class="text-center">
-        <p class="uppercase tracking-[0.28em] text-[11px] text-goldChampagne font-semibold mb-1">Dónde y cuándo</p>
-        <h2 class="font-serif text-3xl text-emeraldDeep">Ceremonia y Recepción</h2>
-      </div>
+    <!-- MISA -->
+    <section class="card">
+      <p class="sec-kicker">Ceremonia Religiosa</p>
+      <h3 class="place-title">Ermita San Felipe de Jesús</h3>
+      <p class="place-addr">Ejido San Felipito, Cunduacán, Tabasco</p>
+      <div class="time-pill">5:00 PM</div><br />
+      <a class="btn-emerald" href="https://maps.app.goo.gl/AaFWvMNYV9Ws3vEH6" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps</a>
+    </section>
 
-      <!-- Misa -->
-      <div class="bg-white rounded-3xl p-7 text-center card-shadow border border-goldChampagne/25">
-        <p class="text-xs uppercase tracking-[0.25em] text-goldChampagne font-semibold mb-1">Ceremonia Religiosa</p>
-        <h3 class="font-serif text-2xl text-emeraldDeep font-semibold mb-1">Ermita San Felipe de Jesús</h3>
-        <p class="text-sm text-gray-600 mb-3">Ejido San Felipito, Cunduacán, Tabasco</p>
-        <p class="inline-block bg-emeraldDeep/10 text-emeraldDeep font-semibold text-sm px-4 py-1.5 rounded-full mb-5">5:00 PM</p>
-        <div>
-          <a href="[https://maps.app.goo.gl/AaFWvMNYV9Ws3vEH6](https://maps.app.goo.gl/AaFWvMNYV9Ws3vEH6)" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center justify-center gap-2 bg-emeraldDeep text-ivory px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium hover:bg-emeraldMid transition">
-            Ver ubicación en Google Maps
-          </a>
-        </div>
-      </div>
-
-      <!-- Fiesta -->
-      <div class="bg-white rounded-3xl p-7 text-center card-shadow border border-goldChampagne/25">
-        <p class="text-xs uppercase tracking-[0.25em] text-goldChampagne font-semibold mb-1">Recepción</p>
-        <h3 class="font-serif text-2xl text-emeraldDeep font-semibold mb-1">Palapa de Fiesta en Fiesta</h3>
-        <p class="text-sm text-gray-600 mb-3">Ejido Santo Tomás, Cunduacán, Tabasco</p>
-        <p class="inline-block bg-emeraldDeep/10 text-emeraldDeep font-semibold text-sm px-4 py-1.5 rounded-full mb-5">7:00 PM</p>
-        <div>
-          <a href="[https://maps.app.goo.gl/ZBdWfXbUoh8gmAj89](https://maps.app.goo.gl/ZBdWfXbUoh8gmAj89)" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center justify-center gap-2 bg-emeraldDeep text-ivory px-6 py-2.5 rounded-full text-xs uppercase tracking-wider font-medium hover:bg-emeraldMid transition">
-            Ver ubicación en Google Maps
-          </a>
-        </div>
-      </div>
+    <!-- FIESTA -->
+    <section class="card">
+      <p class="sec-kicker">Recepción</p>
+      <h3 class="place-title">Palapa de Fiesta en Fiesta</h3>
+      <p class="place-addr">Ejido Santo Tomás, Cunduacán, Tabasco</p>
+      <div class="time-pill">7:00 PM</div><br />
+      <a class="btn-emerald" href="https://maps.app.goo.gl/ZBdWfXbUoh8gmAj89" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps</a>
     </section>
 
     <!-- VESTIMENTA -->
-    <section class="bg-white rounded-3xl p-8 text-center card-shadow border border-goldChampagne/25">
-      <p class="uppercase tracking-[0.28em] text-[11px] text-goldChampagne font-semibold mb-1">Código de vestimenta</p>
-      <h2 class="font-serif text-3xl text-emeraldDeep mb-4">Formal</h2>
-      <div class="grid grid-cols-2 gap-4 mb-5 text-sm text-gray-700">
-        <div class="bg-ivory rounded-2xl p-4 border border-goldChampagne/20">
-          <div class="font-semibold text-emeraldDeep mb-1">Mujeres</div>
-          <div>Vestido largo o formal</div>
-        </div>
-        <div class="bg-ivory rounded-2xl p-4 border border-goldChampagne/20">
-          <div class="font-semibold text-emeraldDeep mb-1">Hombres</div>
-          <div>Traje o camisa formal</div>
-        </div>
+    <section class="card">
+      <p class="sec-kicker">Código de vestimenta</p>
+      <h2 class="sec-title">Formal</h2>
+      <div class="dress-grid">
+        <div class="dress-box"><strong>Mujeres</strong><br />Vestido largo o formal</div>
+        <div class="dress-box"><strong>Hombres</strong><br />Traje o camisa formal</div>
       </div>
-      <p class="text-xs sm:text-sm text-emeraldDeep bg-emeraldDeep/10 border border-emeraldDeep/20 rounded-2xl px-4 py-3 font-medium">
-        El color <strong>verde esmeralda</strong> está reservado exclusivamente para la quinceañera.
-      </p>
+      <div class="notice">El color <strong>verde esmeralda</strong> está reservado exclusivamente para la quinceañera.</div>
     </section>
 
-    <!-- LLUVIA DE SOBRES (SIN TRANSFERENCIA BANCARIA) -->
-    <section class="bg-emeraldDeep text-ivory rounded-3xl p-8 text-center card-shadow border border-goldChampagne/40">
-      <div class="flex justify-center mb-3">
-        <svg class="w-10 h-10 text-goldSoft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-          <path d="M2 7l10 6 10-6"></path>
-        </svg>
-      </div>
-      <p class="uppercase tracking-[0.28em] text-[11px] text-goldSoft font-semibold mb-1">Sugerencia de regalo</p>
-      <h2 class="font-serif text-3xl mb-3">Lluvia de Sobres</h2>
-      <p class="text-sm text-ivory/90 leading-relaxed">
+    <!-- LLUVIA DE SOBRES -->
+    <section class="card card-emerald">
+      <p class="sec-kicker">Sugerencia de regalo</p>
+      <h2 class="sec-title">Lluvia de Sobres</h2>
+      <p style="margin:0;font-size:14px;line-height:1.65;color:rgba(251,249,244,0.92);">
         Tu presencia es el regalo más valioso en este día tan especial. Si deseas tener un detalle conmigo, habrá un buzón para la tradicional lluvia de sobres durante la recepción.
       </p>
     </section>
 
-    <!-- CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
-    <section id="rsvp" class="bg-white rounded-3xl p-7 sm:p-8 card-shadow border border-goldChampagne/30">
-      <div class="text-center mb-6">
-        <p class="uppercase tracking-[0.28em] text-[11px] text-goldChampagne font-semibold mb-1">Confirmación</p>
-        <h2 class="font-serif text-3xl text-emeraldDeep mb-2">Confirma tu Asistencia</h2>
-        <p class="text-sm text-gray-600">
-          Favor de confirmar asistencia a más tardar el <strong>15 de enero hasta las 5:00 PM</strong>.
-        </p>
+    <!-- RSVP -->
+    <section id="rsvp" class="card">
+      <p class="sec-kicker">Confirmación</p>
+      <h2 class="sec-title" style="margin-bottom:6px;">Confirma tu Asistencia</h2>
+      <p style="margin:0 0 18px;font-size:13px;color:#4b5563;">
+        Favor de confirmar asistencia a más tardar el <strong>15 de enero hasta las 5:00 PM</strong>.
+      </p>
+
+      <div class="pass-card">
+        <div class="sec-kicker" style="margin-bottom:2px;">Detalles de tu invitación</div>
+        <div id="pass-info-text" class="pass-main">Pase asignado según tu invitación</div>
+        <div style="font-size:12px;color:var(--muted);">El número de lugares es personal y no editable.</div>
       </div>
 
-      <!-- Tarjeta informativa de solo lectura con Mesa y Pases -->
-      <div id="pass-info-card" class="mb-6 bg-ivory border border-goldChampagne/40 rounded-2xl p-4 text-center">
-        <p class="text-[11px] uppercase tracking-[0.22em] text-goldChampagne font-semibold mb-1">Detalles de tu invitación</p>
-        <div id="pass-info-text" class="font-serif text-xl text-emeraldDeep font-semibold">
-          Pase asignado según tu invitación
-        </div>
-        <p class="text-xs text-gray-500 mt-1">El número de lugares es personal y no editable.</p>
-      </div>
-
-      <form id="rsvp-form" class="space-y-5">
-        <!-- Nombre -->
-        <div>
-          <label for="rsvp-name" class="block text-xs uppercase tracking-wider font-semibold text-emeraldDeep mb-1.5">
-            Nombre del invitado o familia *
-          </label>
-          <input id="rsvp-name" type="text" required placeholder="Ej. Familia Jiménez Pérez"
-                 class="w-full rounded-xl border border-goldChampagne/40 bg-ivory px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+      <form id="rsvp-form">
+        <div class="field">
+          <label for="rsvp-name" class="label">Nombre del invitado o familia *</label>
+          <input id="rsvp-name" class="input" type="text" required placeholder="Ej. Familia Jiménez Pérez" />
         </div>
 
-        <!-- Asistencia -->
-        <div>
-          <span class="block text-xs uppercase tracking-wider font-semibold text-emeraldDeep mb-2">
-            ¿Nos acompañas? *
-          </span>
-          <div class="grid grid-cols-2 gap-3">
-            <label class="cursor-pointer">
-              <input type="radio" name="attendance" value="Sí asistiré" checked class="peer sr-only" />
-              <div class="text-center py-3 rounded-xl border border-goldChampagne/40 text-sm font-medium text-gray-700 peer-checked:bg-emeraldDeep peer-checked:text-ivory peer-checked:border-emeraldDeep transition">
-                ✓ Sí asistiré
-              </div>
+        <div class="field">
+          <span class="label">¿Nos acompañas? *</span>
+          <div class="radio-grid">
+            <label class="radio-option">
+              <input type="radio" name="attendance" value="Sí asistiré" checked />
+              <span class="radio-pill">✓ Sí asistiré</span>
             </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="attendance" value="No podré asistir" class="peer sr-only" />
-              <div class="text-center py-3 rounded-xl border border-goldChampagne/40 text-sm font-medium text-gray-700 peer-checked:bg-gray-700 peer-checked:text-ivory peer-checked:border-gray-700 transition">
-                ✕ No podré asistir
-              </div>
+            <label class="radio-option">
+              <input type="radio" name="attendance" value="No podré asistir" />
+              <span class="radio-pill">✕ No podré asistir</span>
             </label>
           </div>
         </div>
 
-        <!-- Mensaje opcional -->
-        <div>
-          <label for="rsvp-message" class="block text-xs uppercase tracking-wider font-semibold text-emeraldDeep mb-1.5">
-            Mensaje para Yamilet (opcional)
-          </label>
-          <textarea id="rsvp-message" rows="3" placeholder="Escribe tus buenos deseos..."
-                    class="w-full rounded-xl border border-goldChampagne/40 bg-ivory px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldDeep"></textarea>
+        <div class="field">
+          <label for="rsvp-message" class="label">Mensaje para Yamilet (opcional)</label>
+          <textarea id="rsvp-message" class="textarea" rows="3" placeholder="Escribe tus buenos deseos..."></textarea>
         </div>
 
-        <!-- Botón principal WhatsApp -->
-        <button type="submit"
-                class="w-full bg-[#25D366] hover:bg-[#1fb858] text-white font-semibold py-3.5 rounded-full text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.98]">
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.45-4.44 9.89-9.91 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.12 4.51.72.31 1.28.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
-          </svg>
-          Confirmar por WhatsApp
-        </button>
-
-        <!-- Respaldo: copiar mensaje -->
-        <button type="button" id="copy-rsvp-btn"
-                class="w-full py-2.5 rounded-full border border-emeraldDeep/30 text-emeraldDeep text-xs font-medium hover:bg-emeraldDeep/5 transition">
-          Copiar mensaje de confirmación
-        </button>
-        <p id="rsvp-feedback" class="text-center text-xs text-emeraldDeep font-medium hidden"></p>
+        <button type="submit" class="btn-wa">Confirmar por WhatsApp</button>
+        <button type="button" id="copy-rsvp-btn" class="btn-outline">Copiar mensaje de confirmación</button>
+        <p id="rsvp-feedback" class="feedback hidden"></p>
       </form>
     </section>
 
-    <!-- PIE DE PÁGINA -->
-    <footer class="text-center pt-4 pb-16 space-y-3">
-      <p class="font-script text-4xl text-emeraldDeep">¡Te esperamos!</p>
-      <p class="text-xs text-gray-500">Yamilet de la Cruz Tique • 23 de Enero de 2027</p>
-      <button type="button" id="open-generator-btn"
-              class="text-[11px] uppercase tracking-widest text-goldChampagne underline underline-offset-4 hover:text-emeraldDeep transition">
-        Generar enlace personalizado
-      </button>
+    <footer>
+      <p class="footer-script">¡Te esperamos!</p>
+      <p style="margin:2px 0 0;font-size:12px;color:var(--muted);">Yamilet de la Cruz Tique • 23 de Enero de 2027</p>
+      <button type="button" id="open-generator-btn" class="link-btn">Generar enlace personalizado</button>
     </footer>
   </main>
 
-  <!-- MODAL GENERADOR DE ENLACES -->
-  <div id="generator-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-md p-6 sm:p-7 shadow-2xl border border-goldChampagne/40 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-serif text-2xl text-emeraldDeep font-semibold">Generar enlace de invitado</h3>
-        <button type="button" id="close-generator-btn" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+  <!-- MODAL GENERADOR -->
+  <div id="generator-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="margin:0;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--emerald);">Generar enlace de invitado</h3>
+        <button type="button" id="close-generator-btn" class="modal-close">&times;</button>
       </div>
-
-      <div class="space-y-3">
+      <div class="field">
+        <label for="gen-inv" class="label">Nombre del invitado o familia</label>
+        <input id="gen-inv" class="input" type="text" placeholder="Ej. Ing. Luis Fernando Bolaina Pérez" />
+      </div>
+      <div class="row-2 field">
         <div>
-          <label for="gen-inv" class="block text-xs font-semibold text-emeraldDeep mb-1">Nombre del invitado o familia</label>
-          <input id="gen-inv" type="text" placeholder="Ej. Ing. Luis Fernando Bolaina Pérez"
-                 class="w-full rounded-xl border border-goldChampagne/40 px-3.5 py-2.5 text-sm bg-ivory" />
+          <label for="gen-mesa" class="label">Número de mesa</label>
+          <input id="gen-mesa" class="input" type="text" placeholder="Ej. 3" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="gen-mesa" class="block text-xs font-semibold text-emeraldDeep mb-1">Número de mesa</label>
-            <input id="gen-mesa" type="text" placeholder="Ej. 3"
-                   class="w-full rounded-xl border border-goldChampagne/40 px-3.5 py-2.5 text-sm bg-ivory" />
-          </div>
-          <div>
-            <label for="gen-pases" class="block text-xs font-semibold text-emeraldDeep mb-1">Cantidad de pases</label>
-            <input id="gen-pases" type="number" min="1" max="20" placeholder="Ej. 2"
-                   class="w-full rounded-xl border border-goldChampagne/40 px-3.5 py-2.5 text-sm bg-ivory" />
-          </div>
+        <div>
+          <label for="gen-pases" class="label">Cantidad de pases</label>
+          <input id="gen-pases" class="input" type="number" min="1" max="20" placeholder="Ej. 2" />
         </div>
       </div>
-
-      <button type="button" id="generate-link-btn"
-              class="gold-btn w-full py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold">
-        Crear enlace
-      </button>
-
-      <div id="generated-result" class="hidden space-y-2 pt-2">
-        <textarea id="generated-message" rows="5" readonly
-                  class="w-full rounded-xl border border-emeraldDeep/25 bg-ivory p-3 text-xs text-gray-700"></textarea>
-        <button type="button" id="copy-generated-btn"
-                class="w-full bg-emeraldDeep text-ivory py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold">
-          Copiar invitación para WhatsApp
-        </button>
+      <button type="button" id="generate-link-btn" class="gold-btn" style="margin-bottom:12px;">Crear enlace</button>
+      <div id="generated-result" class="hidden">
+        <textarea id="generated-message" class="textarea" rows="5" readonly style="margin-bottom:10px;font-size:12px;"></textarea>
+        <button type="button" id="copy-generated-btn" class="btn-emerald" style="width:100%;">Copiar invitación para WhatsApp</button>
       </div>
     </div>
   </div>
 
-  <!-- BOTÓN FLOTANTE DE MÚSICA -->
-  <button id="music-toggle" aria-label="Reproducir o pausar música"
-          class="fixed bottom-5 right-5 z-40 w-13 h-13 p-3.5 rounded-full bg-emeraldDeep text-goldSoft border-2 border-goldChampagne shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition">
-    <svg id="icon-play" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M8 5v14l11-7z"/>
-    </svg>
-    <svg id="icon-pause" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
-    </svg>
+  <!-- BOTÓN DE MÚSICA -->
+  <button id="music-toggle" class="music-btn" type="button" aria-label="Reproducir o pausar música">
+    <svg id="icon-play" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    <svg id="icon-pause" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
   </button>
 
   <script>
-    // =========================================================
     // 1. MÚSICA: PIANO ROMÁNTICO DE XV (Web Audio API)
-    // =========================================================
-    let audioCtx = null;
-    let masterGain = null;
-    let reverbNode = null;
-    let isPlaying = false;
-    let loopTimer = null;
-    let stepIndex = 0;
+    let audioCtx = null, masterGain = null, reverbNode = null, isPlaying = false, loopTimer = null, stepIndex = 0;
 
-    function midiToFreq(midi) {
-      return 440 * Math.pow(2, (midi - 69) / 12);
-    }
+    function midiToFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
 
     function createSoftReverb(ctx, seconds = 2.6, decay = 2.8) {
-      const rate = ctx.sampleRate;
-      const length = rate * seconds;
+      const rate = ctx.sampleRate, length = rate * seconds;
       const impulse = ctx.createBuffer(2, length, rate);
       for (let ch = 0; ch < 2; ch++) {
         const data = impulse.getChannelData(ch);
-        for (let i = 0; i < length; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
-        }
+        for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
       }
       const convolver = ctx.createConvolver();
       convolver.buffer = impulse;
@@ -404,103 +590,61 @@
         audioCtx = new AudioContextClass();
         masterGain = audioCtx.createGain();
         masterGain.gain.value = 0.72;
-
         reverbNode = createSoftReverb(audioCtx);
         const wetGain = audioCtx.createGain();
         wetGain.gain.value = 0.32;
-
         masterGain.connect(audioCtx.destination);
         masterGain.connect(reverbNode);
         reverbNode.connect(wetGain);
         wetGain.connect(audioCtx.destination);
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
     function playPiano(midi, startTime, duration, volume = 0.08) {
       const freq = midiToFreq(midi);
-      const osc1 = audioCtx.createOscillator();
-      const osc2 = audioCtx.createOscillator();
-      const filter = audioCtx.createBiquadFilter();
-      const gain = audioCtx.createGain();
-
-      osc1.type = 'triangle';
-      osc1.frequency.setValueAtTime(freq, startTime);
-
-      osc2.type = 'sine';
-      osc2.frequency.setValueAtTime(freq * 2, startTime);
-
-      const osc2Gain = audioCtx.createGain();
+      const osc1 = audioCtx.createOscillator(), osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain(), osc2Gain = audioCtx.createGain();
+      osc1.type = 'triangle'; osc1.frequency.setValueAtTime(freq, startTime);
+      osc2.type = 'sine'; osc2.frequency.setValueAtTime(freq * 2, startTime);
       osc2Gain.gain.value = 0.22;
-
       filter.type = 'lowpass';
       filter.frequency.setValueAtTime(2200, startTime);
       filter.frequency.exponentialRampToValueAtTime(600, startTime + duration);
-
       gain.gain.setValueAtTime(0.0001, startTime);
       gain.gain.linearRampToValueAtTime(volume, startTime + 0.025);
       gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
-
-      osc1.connect(filter);
-      osc2.connect(osc2Gain);
-      osc2Gain.connect(filter);
-      filter.connect(gain);
-      gain.connect(masterGain);
-
-      osc1.start(startTime);
-      osc2.start(startTime);
-      osc1.stop(startTime + duration + 0.05);
-      osc2.stop(startTime + duration + 0.05);
+      osc1.connect(filter); osc2.connect(osc2Gain); osc2Gain.connect(filter); filter.connect(gain); gain.connect(masterGain);
+      osc1.start(startTime); osc2.start(startTime);
+      osc1.stop(startTime + duration + 0.05); osc2.stop(startTime + duration + 0.05);
     }
 
     function playStringsPad(midis, startTime, duration, volume = 0.014) {
       midis.forEach((m) => {
-        const osc = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        const gain = audioCtx.createGain();
-
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(midiToFreq(m), startTime);
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(520, startTime);
-
+        const osc = audioCtx.createOscillator(), filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(midiToFreq(m), startTime);
+        filter.type = 'lowpass'; filter.frequency.setValueAtTime(520, startTime);
         gain.gain.setValueAtTime(0.0001, startTime);
         gain.gain.linearRampToValueAtTime(volume, startTime + 0.9);
         gain.gain.linearRampToValueAtTime(volume * 0.85, startTime + duration - 0.8);
         gain.gain.exponentialRampToValueAtTime(0.0005, startTime + duration);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(masterGain);
-
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.05);
+        osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
+        osc.start(startTime); osc.stop(startTime + duration + 0.05);
       });
     }
 
     function tickPianoRomantico() {
-      const eighth = (60 / 72) / 2; // ~0.416s
-      const now = audioCtx.currentTime;
+      const eighth = (60 / 72) / 2, now = audioCtx.currentTime;
       const bars = [
-        { lh: [48, 55, 60, 64, 55, 60, 64, 55], mel: { 0: 76, 3: 74, 4: 72, 6: 74 } }, // C
-        { lh: [45, 52, 57, 60, 52, 57, 60, 52], mel: { 0: 72, 2: 74, 4: 76, 6: 72 } }, // Am
-        { lh: [41, 48, 53, 57, 48, 53, 57, 48], mel: { 0: 69, 3: 72, 4: 74, 6: 76 } }, // F
-        { lh: [43, 50, 55, 59, 50, 55, 59, 50], mel: { 0: 74, 4: 71, 6: 67 } }          // G
+        { lh: [48, 55, 60, 64, 55, 60, 64, 55], mel: { 0: 76, 3: 74, 4: 72, 6: 74 } },
+        { lh: [45, 52, 57, 60, 52, 57, 60, 52], mel: { 0: 72, 2: 74, 4: 76, 6: 72 } },
+        { lh: [41, 48, 53, 57, 48, 53, 57, 48], mel: { 0: 69, 3: 72, 4: 74, 6: 76 } },
+        { lh: [43, 50, 55, 59, 50, 55, 59, 50], mel: { 0: 74, 4: 71, 6: 67 } }
       ];
-      const bar = bars[Math.floor(stepIndex / 8) % bars.length];
-      const s = stepIndex % 8;
-
+      const bar = bars[Math.floor(stepIndex / 8) % bars.length], s = stepIndex % 8;
       playPiano(bar.lh[s], now, eighth * 3.8, s === 0 ? 0.095 : 0.058);
-      if (bar.mel[s]) {
-        playPiano(bar.mel[s], now, eighth * 4.5, 0.09);
-      }
-      if (s === 0) {
-        playStringsPad([bar.lh[2], bar.lh[3]], now, eighth * 7.8, 0.014);
-      }
-
+      if (bar.mel[s]) playPiano(bar.mel[s], now, eighth * 4.5, 0.09);
+      if (s === 0) playStringsPad([bar.lh[2], bar.lh[3]], now, eighth * 7.8, 0.014);
       stepIndex++;
       loopTimer = setTimeout(tickPianoRomantico, eighth * 1000);
     }
@@ -517,48 +661,31 @@
       iconPause.classList.remove('hidden');
       tickPianoRomantico();
     }
-
     function stopMusic() {
       isPlaying = false;
       clearTimeout(loopTimer);
       iconPause.classList.add('hidden');
       iconPlay.classList.remove('hidden');
     }
-
-    musicBtn.addEventListener('click', () => {
-      if (isPlaying) stopMusic();
-      else startMusic();
-    });
-
+    musicBtn.addEventListener('click', () => (isPlaying ? stopMusic() : startMusic()));
     document.getElementById('open-invitation-btn').addEventListener('click', () => {
       document.getElementById('contenido-invitacion').scrollIntoView({ behavior: 'smooth' });
       startMusic();
     });
 
-    // =========================================================
-    // 2. CUENTA REGRESIVA (23 ENERO 2027, 5:00 PM)
-    // =========================================================
+    // 2. CUENTA REGRESIVA
     const targetDate = new Date('2027-01-23T17:00:00-06:00').getTime();
-
     function updateCountdown() {
-      const now = Date.now();
-      const diff = Math.max(0, targetDate - now);
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-minutes').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-seconds').textContent = String(s).padStart(2, '0');
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // =========================================================
-    // 3. LECTURA DE PARÁMETROS URL (MESA, PASES, INVITADO)
-    // =========================================================
+    // 3. PARÁMETROS URL (SOLO LECTURA)
     const params = new URLSearchParams(window.location.search);
     const urlMesa = (params.get('mesa') || '').trim();
     const urlPasesRaw = parseInt(params.get('pases') || '', 10);
@@ -566,121 +693,82 @@
     const urlInv = (params.get('inv') || '').trim();
 
     const rsvpNameInput = document.getElementById('rsvp-name');
-    const passInfoText = document.getElementById('pass-info-text');
+    if (urlInv) rsvpNameInput.value = urlInv;
 
-    if (urlInv) {
-      rsvpNameInput.value = urlInv;
-    }
+    const passDetails = [];
+    if (urlMesa) passDetails.push(`Mesa #${urlMesa}`);
+    if (urlPases) passDetails.push(`Pase válido para ${urlPases} ${urlPases === 1 ? 'persona' : 'personas'}`);
+    if (passDetails.length) document.getElementById('pass-info-text').textContent = passDetails.join(' • ');
 
-    const details = [];
-    if (urlMesa) details.push(`Mesa #${urlMesa}`);
-    if (urlPases) details.push(`Pase válido para ${urlPases}${urlPases === 1 ? 'persona' : 'personas'}`);
-
-    if (details.length > 0) {
-      passInfoText.textContent = details.join(' • ');
-    }
-
-    // =========================================================
-    // 4. FORMULARIO RSVP -> WHATSAPP (+52 993 153 7079)
-    // =========================================================
+    // 4. RSVP -> WHATSAPP (+52 993 153 7079)
     const WHATSAPP_PHONE = '529931537079';
     const rsvpForm = document.getElementById('rsvp-form');
-    const copyRsvpBtn = document.getElementById('copy-rsvp-btn');
     const rsvpFeedback = document.getElementById('rsvp-feedback');
 
     function buildRsvpMessage() {
       const name = rsvpNameInput.value.trim();
-      const attendanceEl = document.querySelector('input[name="attendance"]:checked');
-      const attendance = attendanceEl ? attendanceEl.value : 'Sí asistiré';
+      const attendance = (document.querySelector('input[name="attendance"]:checked') || {}).value || 'Sí asistiré';
       const note = document.getElementById('rsvp-message').value.trim();
-
-      const lines = [
-        '✨ *Confirmación XV Años de Yamilet de la Cruz Tique* ✨',
-        '',
-        `👤 *Invitado/Familia:* ${name}`, `📌 *Asistencia:* ${attendance}`
-      ];
-
-      if (urlMesa) {
-        lines.push(`🪑 *Mesa asignada:* #${urlMesa}`);
-      }
-      if (attendance === 'Sí asistiré' && urlPases) {
-        lines.push(`🎟️ *Pases asignados:* ${urlPases}${urlPases === 1 ? 'persona' : 'personas'}`);
-      } else if (attendance === 'No podré asistir') {
-        lines.push('🎟️ *Pases a ocupar:* 0');
-      }
-      if (note) {
-        lines.push(`💌 *Mensaje para Yamilet:* ${note}`);
-      }
+      const lines = ['✨ *Confirmación XV Años de Yamilet de la Cruz Tique* ✨', '', `👤 *Invitado/Familia:* ${name}`, `📌 *Asistencia:* ${attendance}`];
+      if (urlMesa) lines.push(`🪑 *Mesa asignada:* #${urlMesa}`);
+      if (attendance === 'Sí asistiré' && urlPases) lines.push(`🎟️ *Pases asignados:* ${urlPases} ${urlPases === 1 ? 'persona' : 'personas'}`);
+      else if (attendance === 'No podré asistir') lines.push('🎟️ *Pases a ocupar:* 0');
+      if (note) lines.push(`💌 *Mensaje para Yamilet:* ${note}`);
       return lines.join('\n');
     }
 
     rsvpForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!rsvpNameInput.value.trim()) {
-        rsvpNameInput.focus();
-        return;
-      }
-      const message = buildRsvpMessage();
-      const waUrl = `[https://wa.me/$](https://wa.me/$){WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-      window.location.href = waUrl;
+      if (!rsvpNameInput.value.trim()) return rsvpNameInput.focus();
+      window.location.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildRsvpMessage())}`;
     });
 
-    copyRsvpBtn.addEventListener('click', async () => {
-      if (!rsvpNameInput.value.trim()) {
-        rsvpNameInput.focus();
-        return;
-      }
-      const message = buildRsvpMessage();
+    document.getElementById('copy-rsvp-btn').addEventListener('click', async () => {
+      if (!rsvpNameInput.value.trim()) return rsvpNameInput.focus();
       try {
-        await navigator.clipboard.writeText(message);
+        await navigator.clipboard.writeText(buildRsvpMessage());
         rsvpFeedback.textContent = 'Mensaje copiado. Pégalo en WhatsApp al +52 993 153 7079.';
-        rsvpFeedback.classList.remove('hidden');
-        setTimeout(() => rsvpFeedback.classList.add('hidden'), 4000);
       } catch {
         rsvpFeedback.textContent = 'No se pudo copiar automáticamente; usa el botón verde de WhatsApp.';
-        rsvpFeedback.classList.remove('hidden');
       }
+      rsvpFeedback.classList.remove('hidden');
+      setTimeout(() => rsvpFeedback.classList.add('hidden'), 4000);
     });
 
-    // =========================================================
-    // 5. MODAL GENERADOR DE ENLACES PERSONALIZADOS
-    // =========================================================
+    // 5. GENERADOR DE ENLACES
     const modal = document.getElementById('generator-modal');
     document.getElementById('open-generator-btn').addEventListener('click', () => modal.classList.remove('hidden'));
     document.getElementById('close-generator-btn').addEventListener('click', () => modal.classList.add('hidden'));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.add('hidden');
-    });
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
 
     document.getElementById('generate-link-btn').addEventListener('click', () => {
       const inv = document.getElementById('gen-inv').value.trim();
       const mesa = document.getElementById('gen-mesa').value.trim();
       const pases = document.getElementById('gen-pases').value.trim();
-
       const base = window.location.origin + window.location.pathname;
       const q = new URLSearchParams();
       if (mesa) q.set('mesa', mesa);
       if (pases) q.set('pases', pases);
       if (inv) q.set('inv', inv);
-
       const link = q.toString() ? `${base}?${q.toString()}` : base;
-      const header = inv ? `¡Hola ${inv}!` : '¡Hola!'; const detailParts = []; if (mesa) detailParts.push(`Mesa #${mesa}`);
-      if (pases) detailParts.push(`Pase válido para ${pases} ${Number(pases) === 1 ? 'persona' : 'personas'}`);  const msg = [ `${header} Te invitamos con mucho cariño a los XV años de Yamilet de la Cruz Tique.`,
-        detailParts.length ? detailParts.join(' • ') + '.' : '',
+      const parts = [];
+      if (mesa) parts.push(`Mesa #${mesa}`);
+      if (pases) parts.push(`Pase válido para ${pases} ${Number(pases) === 1 ? 'persona' : 'personas'}`);
+      const msg = [
+        `${inv ? `¡Hola ${inv}!` : '¡Hola!'} Te invitamos con mucho cariño a los XV años de Yamilet de la Cruz Tique.`,
+        parts.length ? parts.join(' • ') + '.' : '',
         '',
         'Abre tu invitación interactiva aquí:',
         link,
         '',
         'Favor de confirmar antes del 15 de enero a las 5:00 PM.'
-      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n');
-
+      ].filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n');
       document.getElementById('generated-message').value = msg;
       document.getElementById('generated-result').classList.remove('hidden');
     });
 
     document.getElementById('copy-generated-btn').addEventListener('click', async () => {
-      const text = document.getElementById('generated-message').value;
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(document.getElementById('generated-message').value);
       const btn = document.getElementById('copy-generated-btn');
       btn.textContent = '¡Copiado!';
       setTimeout(() => (btn.textContent = 'Copiar invitación para WhatsApp'), 2500);
