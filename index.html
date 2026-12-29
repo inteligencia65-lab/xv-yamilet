@@ -337,7 +337,6 @@
     }
     .feedback { margin: 10px 0 0; font-size: 12px; color: var(--emerald); font-weight: 600; }
 
-    /* PASE QR */
     .qr-box {
       margin-top: 22px;
       background: linear-gradient(180deg, #fbf9f4 0%, #ffffff 100%);
@@ -564,7 +563,6 @@
         <p id="rsvp-feedback" class="feedback hidden"></p>
       </form>
 
-      <!-- RESULTADO CON CÓDIGO QR -->
       <div id="qr-result" class="qr-box hidden">
         <div class="qr-alert">
           Toma captura de pantalla y guarda tu código QR, será tu pase de entrada.
@@ -747,6 +745,7 @@
     const urlPasesRaw = parseInt(params.get('pases') || '', 10);
     const urlPases = Number.isFinite(urlPasesRaw) && urlPasesRaw > 0 ? urlPasesRaw : null;
     const urlInv = (params.get('inv') || '').trim();
+    const isAdmin = params.get('admin') === '1';
 
     const rsvpNameInput = document.getElementById('rsvp-name');
     if (urlInv) rsvpNameInput.value = urlInv;
@@ -755,6 +754,10 @@
     if (urlMesa) passDetails.push(`Mesa #${urlMesa}`);
     if (urlPases) passDetails.push(`Pase válido para ${urlPases} ${urlPases === 1 ? 'persona' : 'personas'}`);
     if (passDetails.length) document.getElementById('pass-info-text').textContent = passDetails.join(' • ');
+
+    if ((urlMesa || urlPases || urlInv) && !isAdmin) {
+      document.getElementById('open-generator-btn').classList.add('hidden');
+    }
 
     // 4. RSVP -> QR + WHATSAPP (+52 993 153 7079)
     const WHATSAPP_PHONE = '529931537079';
