@@ -322,6 +322,7 @@
       justify-content: center;
       gap: 8px;
       margin-bottom: 10px;
+      text-decoration: none;
     }
     .btn-outline {
       width: 100%;
@@ -335,6 +336,46 @@
       cursor: pointer;
     }
     .feedback { margin: 10px 0 0; font-size: 12px; color: var(--emerald); font-weight: 600; }
+
+    /* PASE QR */
+    .qr-box {
+      margin-top: 22px;
+      background: linear-gradient(180deg, #fbf9f4 0%, #ffffff 100%);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .qr-alert {
+      background: var(--emerald);
+      color: var(--gold-soft);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+      padding: 11px 14px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .qr-img-wrap {
+      display: inline-flex;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid rgba(201,162,75,0.45);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .qr-img-wrap img {
+      width: 210px;
+      height: 210px;
+      display: block;
+    }
+    .qr-meta {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
     footer { text-align: center; padding-top: 10px; }
     .footer-script { font-family: 'Great Vibes', cursive; font-size: 44px; color: var(--emerald); margin: 0; }
     .link-btn {
@@ -518,10 +559,25 @@
           <textarea id="rsvp-message" class="textarea" rows="3" placeholder="Escribe tus buenos deseos..."></textarea>
         </div>
 
-        <button type="submit" class="btn-wa">Confirmar por WhatsApp</button>
+        <button type="submit" class="btn-wa">Confirmar y generar mi código QR</button>
         <button type="button" id="copy-rsvp-btn" class="btn-outline">Copiar mensaje de confirmación</button>
         <p id="rsvp-feedback" class="feedback hidden"></p>
       </form>
+
+      <!-- RESULTADO CON CÓDIGO QR -->
+      <div id="qr-result" class="qr-box hidden">
+        <div class="qr-alert">
+          Toma captura de pantalla y guarda tu código QR, será tu pase de entrada.
+        </div>
+        <div class="sec-kicker">Pase Digital • XV Yamilet</div>
+        <div id="qr-summary" class="qr-meta"></div>
+        <div class="qr-img-wrap">
+          <img id="qr-image" alt="Código QR de pase de entrada" />
+        </div>
+        <a id="qr-wa-link" class="btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+          Enviar confirmación por WhatsApp
+        </a>
+      </div>
     </section>
 
     <footer>
@@ -700,27 +756,70 @@
     if (urlPases) passDetails.push(`Pase válido para ${urlPases} ${urlPases === 1 ? 'persona' : 'personas'}`);
     if (passDetails.length) document.getElementById('pass-info-text').textContent = passDetails.join(' • ');
 
-    // 4. RSVP -> WHATSAPP (+52 993 153 7079)
+    // 4. RSVP -> QR + WHATSAPP (+52 993 153 7079)
     const WHATSAPP_PHONE = '529931537079';
     const rsvpForm = document.getElementById('rsvp-form');
     const rsvpFeedback = document.getElementById('rsvp-feedback');
+
+    function getGuestsCount(attendance) {
+      if (attendance !== 'Sí asistiré') return 0;
+      return urlPases || 1;
+    }
 
     function buildRsvpMessage() {
       const name = rsvpNameInput.value.trim();
       const attendance = (document.querySelector('input[name="attendance"]:checked') || {}).value || 'Sí asistiré';
       const note = document.getElementById('rsvp-message').value.trim();
-      const lines = ['✨ *Confirmación XV Años de Yamilet de la Cruz Tique* ✨', '', `👤 *Invitado/Familia:* ${name}`, `📌 *Asistencia:* ${attendance}`];
+      const guests = getGuestsCount(attendance);
+
+      const lines = [
+        '✨ *Confirmación XV Años de Yamilet de la Cruz Tique* ✨',
+        '',
+        `👤 *Invitado/Familia:* ${name}`,
+        `📌 *Asistencia:* ${attendance}`
+      ];
       if (urlMesa) lines.push(`🪑 *Mesa asignada:* #${urlMesa}`);
-      if (attendance === 'Sí asistiré' && urlPases) lines.push(`🎟️ *Pases asignados:* ${urlPases} ${urlPases === 1 ? 'persona' : 'personas'}`);
-      else if (attendance === 'No podré asistir') lines.push('🎟️ *Pases a ocupar:* 0');
+      lines.push(`🎟️ *Invitados confirmados:* ${guests} ${guests === 1 ? 'persona' : 'personas'}`);
       if (note) lines.push(`💌 *Mensaje para Yamilet:* ${note}`);
       return lines.join('\n');
     }
 
+    function buildQrPayload(name, attendance, guests) {
+      return JSON.stringify({
+        evento: 'XV Yamilet de la Cruz Tique',
+        fecha: '2027-01-23',
+        invitado: name,
+        asistencia: attendance,
+        mesa: urlMesa || 'No asignada',
+        invitados: guests
+      });
+    }
+
     rsvpForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!rsvpNameInput.value.trim()) return rsvpNameInput.focus();
-      window.location.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildRsvpMessage())}`;
+      const name = rsvpNameInput.value.trim();
+      if (!name) return rsvpNameInput.focus();
+
+      const attendance = (document.querySelector('input[name="attendance"]:checked') || {}).value || 'Sí asistiré';
+      const guests = getGuestsCount(attendance);
+      const payload = buildQrPayload(name, attendance, guests);
+
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(payload)}`;
+      const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(buildRsvpMessage())}`;
+
+      document.getElementById('qr-image').src = qrUrl;
+      document.getElementById('qr-summary').innerHTML =
+        `<strong>${name}</strong><br>` +
+        `Mesa: <strong>${urlMesa ? '#' + urlMesa : 'Por asignar'}</strong> • ` +
+        `Invitados: <strong>${guests}</strong> • ` +
+        `Estado: <strong>${attendance}</strong>`;
+
+      const waLink = document.getElementById('qr-wa-link');
+      waLink.href = waUrl;
+
+      const qrBox = document.getElementById('qr-result');
+      qrBox.classList.remove('hidden');
+      qrBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
     document.getElementById('copy-rsvp-btn').addEventListener('click', async () => {
@@ -729,7 +828,7 @@
         await navigator.clipboard.writeText(buildRsvpMessage());
         rsvpFeedback.textContent = 'Mensaje copiado. Pégalo en WhatsApp al +52 993 153 7079.';
       } catch {
-        rsvpFeedback.textContent = 'No se pudo copiar automáticamente; usa el botón verde de WhatsApp.';
+        rsvpFeedback.textContent = 'No se pudo copiar automáticamente; usa el botón de WhatsApp.';
       }
       rsvpFeedback.classList.remove('hidden');
       setTimeout(() => rsvpFeedback.classList.add('hidden'), 4000);
